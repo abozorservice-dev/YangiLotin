@@ -8,7 +8,7 @@
 
 <p>
   <a href="https://github.com/abozorservice-dev/YangiLotin/releases/latest">
-    <img src="https://img.shields.io/badge/Versiya-v1.0.0-FF3B30?style=for-the-badge" alt="Version" />
+    <img src="https://img.shields.io/badge/Versiya-v1.0.1-FF3B30?style=for-the-badge" alt="Version" />
   </a>
   <a href="https://github.com/abozorservice-dev/YangiLotin/releases/latest/download/YangiLotin-macOS.dmg">
     <img src="https://img.shields.io/badge/macOS-Apple%20Silicon%20%26%20Intel-1C1C1E?style=for-the-badge&logo=apple&logoColor=white" alt="macOS" />

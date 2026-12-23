@@ -1,11 +1,8 @@
 using System;
-using System.Diagnostics;
-using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
-using Microsoft.Win32;
 
 namespace YangiLotin
 {
@@ -25,13 +22,6 @@ namespace YangiLotin
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            if (args.Any(a => a.Equals("/uninstall", StringComparison.OrdinalIgnoreCase) ||
-                              a.Equals("--uninstall", StringComparison.OrdinalIgnoreCase)))
-            {
-                Application.Run(new UninstallForm());
-                return;
-            }
-
             bool startInTray = args.Any(a => a.Equals("/tray", StringComparison.OrdinalIgnoreCase) ||
                                              a.Equals("--tray", StringComparison.OrdinalIgnoreCase));
 
@@ -40,7 +30,6 @@ namespace YangiLotin
             {
                 if (!createdNew)
                 {
-                    // Signal existing instance to open its window
                     try
                     {
                         using (var ev = EventWaitHandle.OpenExisting(WakeEventName))
