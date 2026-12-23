@@ -31,6 +31,85 @@ def add_shadow(canvas: Image.Image, box, radius: int):
     canvas.alpha_composite(sh)
 
 
+def draw_macos_applications_folder(canvas: Image.Image, x: int, y: int, size: int = 116) -> None:
+    """Draw a glossy authentic macOS blue Applications folder icon with subtle App-Store 'A' emblem."""
+    # Render at 3x for razor-sharp anti-aliasing
+    sc = 3
+    W = size * sc
+    H = size * sc
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+
+    # Soft drop shadow
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle(
+        (int(W * 0.06), int(H * 0.24), int(W * 0.94), int(H * 0.92)),
+        radius=int(W * 0.10),
+        fill=(14, 58, 120, 62),
+    )
+    sh = sh.filter(ImageFilter.GaussianBlur(radius=14))
+    im.alpha_composite(sh)
+    d = ImageDraw.Draw(im)
+
+    # Back folder tab (deeper sky blue)
+    tab_x0, tab_y0 = int(W * 0.06), int(H * 0.13)
+    tab_x1, tab_y1 = int(W * 0.46), int(H * 0.34)
+    d.rounded_rectangle((tab_x0, tab_y0, tab_x1, tab_y1), radius=int(W * 0.06), fill=(48, 152, 240, 255))
+    d.rounded_rectangle(
+        (int(W * 0.06), int(H * 0.20), int(W * 0.94), int(H * 0.86)),
+        radius=int(W * 0.09),
+        fill=(48, 152, 240, 255),
+    )
+
+    # Front folder body with smooth vertical macOS blue gradient
+    fx0, fy0 = int(W * 0.06), int(H * 0.27)
+    fx1, fy1 = int(W * 0.94), int(H * 0.88)
+    grad = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(grad)
+    top_col = (108, 198, 255)
+    bot_col = (34, 136, 238)
+    for py in range(fy0, fy1 + 1):
+        t = (py - fy0) / max(1, fy1 - fy0)
+        r = int(top_col[0] + (bot_col[0] - top_col[0]) * t)
+        g = int(top_col[1] + (bot_col[1] - top_col[1]) * t)
+        b = int(top_col[2] + (bot_col[2] - top_col[2]) * t)
+        gd.line((fx0, py, fx1, py), fill=(r, g, b, 255))
+
+    mask = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((fx0, fy0, fx1, fy1), radius=int(W * 0.09), fill=255)
+    im.paste(grad, (0, 0), mask)
+    d = ImageDraw.Draw(im)
+
+    # Crisp top highlight ridge along folder edge
+    d.line((fx0 + int(W * 0.08), fy0 + 2, fx1 - int(W * 0.08), fy0 + 2), fill=(176, 226, 255, 190), width=4)
+
+    # Embossed macOS Applications geometric "A" (3 rounded bars forming the iconic Apple App Store A)
+    cx = W * 0.50
+    top_y = H * 0.40
+    bot_y = H * 0.74
+    bar_w = int(W * 0.052)
+    emboss_dark = (22, 102, 196, 150)
+    emboss_light = (140, 212, 255, 120)
+
+    def draw_capsule(p0, p1, col, width):
+        d.line([p0, p1], fill=col, width=width)
+        rad = width // 2
+        d.ellipse((p0[0] - rad, p0[1] - rad, p0[0] + rad, p0[1] + rad), fill=col)
+        d.ellipse((p1[0] - rad, p1[1] - rad, p1[0] + rad, p1[1] + rad), fill=col)
+
+    # Slight light bevel below, deeper blue fill on top (authentic macOS engraved folder glyph)
+    for dy, col in [(3, emboss_light), (0, emboss_dark)]:
+        # Left diagonal stroke
+        draw_capsule((cx + W * 0.015, top_y + dy), (cx - W * 0.145, bot_y + dy), col, bar_w)
+        # Right diagonal stroke
+        draw_capsule((cx - W * 0.015, top_y + dy), (cx + W * 0.145, bot_y + dy), col, bar_w)
+        # Horizontal crossbar
+        draw_capsule((cx - W * 0.19, H * 0.655 + dy), (cx + W * 0.19, H * 0.655 + dy), col, bar_w)
+
+    icon = im.resize((size, size), Image.LANCZOS)
+    canvas.alpha_composite(icon, (x, y))
+
+
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
     logo = Image.open(root / "assets" / "logo-fullbleed.png").convert("RGBA")
@@ -117,9 +196,9 @@ def main() -> None:
     draw.line((906, 224, 992, 224), fill=(255, 59, 48, 255), width=5)
     draw.polygon([(998, 224), (980, 212), (980, 236)], fill=(255, 59, 48, 255))
 
-    # Stylized macOS Applications folder badge
-    rounded_rect(draw, (1026, 168, 1138, 280), 24, fill=(234, 242, 255, 255), outline=(196, 216, 248, 255), width=2)
-    draw.text((1065, 200), "A", font=font("segoeuib.ttf", 44), fill=(0, 122, 255, 255))
+    # Authentic macOS Blue Applications Folder icon
+    draw_macos_applications_folder(canvas, 1024, 166, size=116)
+    draw = ImageDraw.Draw(canvas)
     draw.text((1036, 294), "Applications", font=f_row, fill=(28, 28, 30, 255))
 
     # macOS quick steps below
