@@ -1,52 +1,107 @@
-# YangiLotin (macOS va Windows)
+<div align="center">
 
-Eski o‘zbek lotin alifbosida odatdagidek yozavering, **YangiLotin** harflarni real vaqtda yangi lotin alifbosiga avtomatik aylantiradi:
+<img src="assets/logo-source.png" alt="YangiLotin Logo" width="118" />
 
-| Yozasiz | Natija | Bosh harf | Natija |
-| :--- | :---: | :--- | :---: |
-| `o'` | **ö** | `O'` | **Ö** |
-| `g'` | **ğ** | `G'` | **Ğ** |
-| `sh` | **ş** | `Sh` / `SH` | **Ş** |
-| `ch` | **ç** | `Ch` / `CH` | **Ç** |
+# YangiLotin
 
-## Imkoniyatlar
+**Eski o‘zbek lotinida yozavering, harflar real vaqtda yangi lotinga aylanadi: `ö`, `ğ`, `ş`, `ç`**
 
-- **Tezkor yoqish / o‘chirish**:
-  - **macOS**: `Control + Option + L` (yoki yuqori menyu panelidagi `Ş` belgisi)
-  - **Windows**: `Ctrl + Alt + L` (yoki soat yonidagi `Ş` belgisi)
-- **Backspace bilan qaytarish**: masalan inglizcha `show` yozayotganda `ş` chiqsa, darhol `Backspace` bossangiz `sh` ga qaytadi (menyudan o‘chirib-yoqish mumkin).
-- **Dasturlarni istisno qilish**: Terminal, VS Code, Xcode, IntelliJ, PowerShell kabi dasturlarda sukut bo‘yicha o‘chiq; istalgan dasturni menyudan 1 bosishda istisno qilish mumkin.
-- **Xavfsiz**: parol maydonlari va brauzer manzil satrida (URL bar) ishlamaydi; rus/kirill klaviaturasiga xalaqit bermaydi; hech qanday matn saqlanmaydi va internetga yuborilmaydi.
+<p>
+  <a href="https://github.com/abozorservice-dev/YangiLotin/releases/latest">
+    <img src="https://img.shields.io/badge/Versiya-v1.0.0-FF3B30?style=for-the-badge" alt="Version" />
+  </a>
+  <a href="https://github.com/abozorservice-dev/YangiLotin/releases/latest/download/YangiLotin-macOS.dmg">
+    <img src="https://img.shields.io/badge/macOS-Apple%20Silicon%20%26%20Intel-1C1C1E?style=for-the-badge&logo=apple&logoColor=white" alt="macOS" />
+  </a>
+  <a href="https://github.com/abozorservice-dev/YangiLotin/releases/latest/download/YangiLotin-Setup.exe">
+    <img src="https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
+  </a>
+</p>
+
+<br />
+
+<img src="docs/preview.png" alt="YangiLotin ko‘rinishi" width="100%" />
+
+</div>
 
 ---
 
-## Windows uchun ishlatish (tayyor!)
+## Yuklab olish (macOS va Windows)
 
-Tayyor yig‘ilgan fayllar `dist/` papkasida:
-- `dist/YangiLotin-Setup.exe`: to‘liq Windows o‘rnatuvchisi (avtostart, Ish stoli yorlig‘i va O‘chirish bilan)
-- `dist/YangiLotin.exe`: o‘rnatmasdan ishlaydigan portable versiya
+O‘zingizning tizimingiz uchun faylni tanlab, 1 bosishda yuklab oling:
 
-Qaytadan yig‘ish uchun (qo‘shimcha dastur shart emas, Windows’ning o‘zidagi `.NET` kompilyatori ishlatiladi):
+| Platforma | Fayl | Yuklab olish |
+| :--- | :--- | :---: |
+| **Windows 10 / 11 (O‘rnatuvchi)** | `YangiLotin-Setup.exe` | [**⬇️ Yuklab olish**](https://github.com/abozorservice-dev/YangiLotin/releases/latest/download/YangiLotin-Setup.exe) |
+| **Windows 10 / 11 (Portable)** | `YangiLotin.exe` | [**⬇️ Yuklab olish**](https://github.com/abozorservice-dev/YangiLotin/releases/latest/download/YangiLotin.exe) |
+| **macOS (M1 / M2 / M3 / M4 va Intel)** | `YangiLotin-macOS.dmg` | [**⬇️ Yuklab olish**](https://github.com/abozorservice-dev/YangiLotin/releases/latest/download/YangiLotin-macOS.dmg) |
+
+> Barcha versiyalar: [GitHub Releases sahifasi](https://github.com/abozorservice-dev/YangiLotin/releases)
+
+---
+
+## Qanday ishlaydi?
+
+Odatdagi eski lotin klaviaturangizda yozavering, **YangiLotin** harflarni bir zumda almashtiradi:
+
+| Yozasiz | Natija | Bosh harf | Natija | Misol |
+| :---: | :---: | :---: | :---: | :--- |
+| `o'` | **ö** | `O'` | **Ö** | `o'zbek` → **özbek** |
+| `g'` | **ğ** | `G'` | **Ğ** | `g'oya` → **ğoya** |
+| `sh` | **ş** | `Sh` / `SH` | **Ş** | `shahar` → **şahar** |
+| `ch` | **ç** | `Ch` / `CH` | **Ç** | `choy` → **çoy** |
+
+---
+
+## Asosiy imkoniyatlar
+
+- **Hamma oynada ishlaydi**: Telegram, Chrome, Edge, Safari, Word, Notes, VS Code va boshqa istalgan dasturda ishlaydi.
+- **Tezkor yoqish / o‘chirish**:
+  - **Windows**: `Ctrl + Alt + L` (yoki soat yonidagi qizil **`Ş`** belgisi)
+  - **macOS**: `Control + Option + L` (yoki yuqori menyu panelidagi qizil **`Ş`** belgisi)
+- **Harfni orqaga qaytarish**: masalan inglizcha `show` yozayotganda `ş` bo‘lib qolsa, darhol 1 marta `Backspace` bossangiz yana `sh` ga qaytadi.
+- **Kirill (rus) klaviaturasiga xalaqit bermaydi**: faqat lotin harflarida ishlaydi.
+- **Dasturni istisno qilish**: xohlasangiz, menyudan istalgan dastur uchun 1 bosishda o‘chirib qo‘yishingiz mumkin.
+- **100% maxfiy va oflayn**: yozganlaringiz hech qayerga saqlanmaydi va internetga yuborilmaydi.
+
+---
+
+## O‘rnatish yo‘riqnomasi
+
+<div align="center">
+  <img src="docs/install-preview.png" alt="Windows va macOS o‘rnatish ko‘rinishi" width="100%" />
+</div>
+
+### Windows 10 / 11
+
+1. [**YangiLotin-Setup.exe**](https://github.com/abozorservice-dev/YangiLotin/releases/latest/download/YangiLotin-Setup.exe) faylini yuklab olib oching.
+2. Agar ko‘k SmartScreen ogohlantirishi chiqsa: **«Подробнее» (More info)** → **«Выполнить в любом случае» (Run anyway)** ni bosing.
+3. **«O‘rnatish»** → **«Tugatish»** tugmasini bosing.
+4. Dastur ochiladi va soat yonida qizil **`Ş`** belgisi paydo bo‘ladi.
+
+*(O‘chirish uchun: Windows Settings → Apps → YangiLotin → Uninstall.)*
+
+### macOS (Apple Silicon va Intel)
+
+1. [**YangiLotin-macOS.dmg**](https://github.com/abozorservice-dev/YangiLotin/releases/latest/download/YangiLotin-macOS.dmg) faylini yuklab olib oching.
+2. **`YangiLotin.app`** ni **`Applications`** papkasiga tortib qo‘ying.
+3. Birinchi marta ochganda Apple ogohlantirishi chiqsa:
+   - **System Settings → Privacy & Security** bo‘limining pastida **«Open Anyway»** ni bosing (yoki Terminal’da: `xattr -cr /Applications/YangiLotin.app`).
+4. Klaviatura ishlashi uchun 1 marta ruxsat bering:
+   - **System Settings → Privacy & Security → Accessibility** bo‘limida **YangiLotin** ni yoqing.
+5. Yuqori menyu panelida qizil **`Ş`** belgisi paydo bo‘ladi va darhol ishga tushadi.
+
+---
+
+## Manba koddan yig‘ish (Dasturchilar uchun)
+
+**Windows** (qo‘shimcha dastur kerak emas, Windows ichidagi `.NET` kompilyatori ishlatiladi):
 ```powershell
 .\windows\build.ps1
 ```
 
----
-
-## macOS uchun yig‘ish (Apple Silicon + Intel Universal `.dmg`)
-
-### 1-usul: Mac kompyuterda 1 buyruq bilan
-`yangilotin` papkasini Mac’ga o‘tkazib, Terminal’da quyidagini bajaring (Xcode Command Line Tools yetarli):
+**macOS** (Universal `arm64` + `x86_64`, Xcode Command Line Tools yetarli):
 ```bash
 chmod +x macos/build.sh
 ./macos/build.sh
 ```
-Natijada `dist/YangiLotin-macOS.dmg` (Apple Silicon M1/M2/M3/M4 va Intel uchun Universal) hosil bo‘ladi.
-
-### 2-usul: Windows’dan turib GitHub Actions orqali `.dmg` olish
-`yangilotin` papkasini yangi GitHub repozitoriyasiga yuklang, `.github/workflows/build-releases.yml` avtomatik ishga tushib, **Actions → Artifacts** bo‘limida tayyor `YangiLotin-macOS.dmg` va `YangiLotin-Setup.exe` fayllarini beradi.
-
-### macOS’da birinchi marta ishga tushirish
-1. `YangiLotin.app` ni **Applications** papkasiga tortib qo‘ying.
-2. Ilovani birinchi marta ochishda (Developer ID imzosisiz bo‘lgani uchun) o‘ng tugma → **Open** bosing (yoki Terminal’da: `xattr -cr /Applications/YangiLotin.app`).
-3. **System Settings → Privacy & Security → Accessibility** bo‘limida **YangiLotin** ga ruxsat bering (ilova buni o‘zi avtomatik aniqlab, darhol ishga tushadi).
