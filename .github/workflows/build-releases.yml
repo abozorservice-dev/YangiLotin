@@ -1,0 +1,81 @@
+name: Build YangiLotin (macOS + Windows)
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    name: Build macOS Universal (.dmg)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Make build script executable
+        run: chmod +x macos/build.sh
+
+      - name: Build Universal .app and .dmg
+        run: ./macos/build.sh
+
+      - name: Upload macOS DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: YangiLotin-macOS
+          path: dist/YangiLotin-macOS.dmg
+
+  build-windows:
+    name: Build Windows (.exe + Setup)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build YangiLotin.exe and YangiLotin-Setup.exe
+        shell: powershell
+        run: .\windows\build.ps1
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: YangiLotin-Windows
+          path: |
+            dist/YangiLotin.exe
+            dist/YangiLotin-Setup.exe
+
+  release:
+    name: Publish GitHub Release
+    needs: [ build-macos, build-windows ]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download macOS artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: YangiLotin-macOS
+          path: release-files
+
+      - name: Download Windows artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: YangiLotin-Windows
+          path: release-files
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: YangiLotin ${{ github.ref_name }}
+          body: |
+            **YangiLotin** (macOS va Windows)
+
+            Eski o‘zbek lotinida yozavering, harflar real vaqtda yangi lotinga aylanadi: `o' -> ö`, `g' -> ğ`, `sh -> ş`, `ch -> ç`.
+
+            ### Yuklab olish
+            - **macOS (Apple Silicon va Intel)**: `YangiLotin-macOS.dmg`
+            - **Windows o‘rnatuvchi**: `YangiLotin-Setup.exe`
+            - **Windows portable**: `YangiLotin.exe`
+          files: release-files/*
